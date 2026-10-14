@@ -3,7 +3,7 @@
 | Day | Date | Goal | Done |
 |---|---|---|---|
 | 1 | Oct 14 | Repo skeleton, CLAUDE.md, docker-compose, docs, report outline | [x] |
-| 2 | Oct 15 | user-service: register/login/JWT | [ ] |
+| 2 | Oct 15 | user-service: register/login/JWT | [x] (code + tests written; run `mvn verify` locally to confirm) |
 | 3 | Oct 16 | user-service: profile, addresses, password reset | [ ] |
 | 4 | Oct 17 | api-gateway with JWT validation | [ ] |
 | 5 | Oct 18 | product-service: categories, products, search | [ ] |
