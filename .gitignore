@@ -1,0 +1,11 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.env
+.DS_Store
+Thumbs.db
+report/*.docx~
+~$*
