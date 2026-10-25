@@ -1,0 +1,77 @@
+### End-to-end demo through the gateway (IntelliJ HTTP Client: open this file, click ▶ on each request in order)
+### Prereqs: docker compose up -d; run all 6 services (8080-8085).
+
+@gw = http://localhost:8080
+
+### 1. Register a customer
+POST {{gw}}/api/v1/auth/register
+Content-Type: application/json
+
+{"email":"demo@example.com","password":"Secret123","fullName":"Demo User"}
+
+### 2. Login → save token
+POST {{gw}}/api/v1/auth/login
+Content-Type: application/json
+
+{"email":"demo@example.com","password":"Secret123"}
+
+> {% client.global.set("token", response.body.accessToken); %}
+
+### 3. Add an address → save id
+POST {{gw}}/api/v1/users/me/addresses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"label":"Home","recipientName":"Demo User","phone":"9876543210","line1":"1 Beach Road","city":"Kakinada","state":"AP","postalCode":"533001","country":"India"}
+
+> {% client.global.set("addressId", response.body.id); %}
+
+### 4. Search the catalog
+GET {{gw}}/api/v1/products/search?q=headphones&size=3
+
+### 5. Product detail (Redis cached after first call)
+GET {{gw}}/api/v1/products/1
+
+### 6. Add to cart
+PUT {{gw}}/api/v1/cart/items/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"quantity":2}
+
+### 7. View cart (live prices)
+GET {{gw}}/api/v1/cart
+Authorization: Bearer {{token}}
+
+### 8. Checkout (idempotent) → save order id
+POST {{gw}}/api/v1/orders
+Authorization: Bearer {{token}}
+Idempotency-Key: demo-checkout-1
+Content-Type: application/json
+
+{"addressId":{{addressId}},"paymentMethod":"UPI"}
+
+> {% client.global.set("orderId", response.body.id); %}
+
+### 9. Order detail — status becomes PAID within ~1 s (saga via Kafka); see "tracking"
+GET {{gw}}/api/v1/orders/{{orderId}}
+Authorization: Bearer {{token}}
+
+### 10. Payment receipt
+GET {{gw}}/api/v1/payments/orders/{{orderId}}
+Authorization: Bearer {{token}}
+
+### 11. Cancel → refund (watch notification-service log)
+POST {{gw}}/api/v1/orders/{{orderId}}/cancel
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"reason":"Demo cancellation"}
+
+### 12. Admin login (seeded) → ship another order
+POST {{gw}}/api/v1/auth/login
+Content-Type: application/json
+
+{"email":"admin@ecom.local","password":"Admin@12345"}
+
+> {% client.global.set("adminToken", response.body.accessToken); %}

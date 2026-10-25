@@ -1,0 +1,60 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:payment_db}
+    username: ${DB_USER:ecom}
+    password: ${DB_PASSWORD:ecom}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        spring.json.add.type.headers: false
+    consumer:
+      group-id: payment-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-dev-only-secret-key-change-me-0123456789abcdef}
+    issuer: ecom-user-service
+  payment:
+    mock:
+      # Deterministic demo rules: charges above this amount are declined ("limit exceeded").
+      max-amount: ${PAYMENT_MOCK_MAX_AMOUNT:100000.00}
+      # Simulated provider latency, to make the async saga visible in demos.
+      latency: ${PAYMENT_MOCK_LATENCY:PT0.2S}
+  kafka:
+    topics:
+      order-created: order.created
+      order-cancelled: order.cancelled
+      payment-completed: payment.completed
+      payment-failed: payment.failed
+      payment-refunded: payment.refunded
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
