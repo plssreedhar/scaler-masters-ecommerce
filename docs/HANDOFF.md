@@ -2,21 +2,22 @@
 
 Every session: READ this first, UPDATE it last. Newest entry on top. Keep it short.
 
-## Current state (2026-10-26)
-- Done & green: Days 1–3 user-service (46/46), Day 4 product-service (70/70 total).
-- Last build (2026-10-26 17:07): **BUILD SUCCESS — 70/70 tests (66 unit + 4 IT); pushed to origin**.
-- Fix applied: `SecurityConfig` in product-service was missing `.requestMatchers("/error").permitAll()` —
-  Spring Boot's internal `/error` dispatch re-entered the Security chain anonymously, overriding the 403
-  with a 401. Adding that rule fixed `writesNeedAdmin` IT assertion.
-- Benchmark kit ready in `benchmarks/product-cache/` — not yet run. Run it and fill RESULTS.md.
+## Current state (2026-10-26, evening)
+- Done & green: Days 1–3 user-service (46/46), Day 4 product-service (70/70); **benchmark complete**.
+- Benchmark results (50 VUs, 60s, 80/20 hot set, same machine):
+  - no-cache: p95=189 ms, 473 req/s
+  - Redis cache: p95=14 ms, 5002 req/s → **13.6× p95 improvement, 10.6× throughput**
+  - Full numbers + analysis in `benchmarks/product-cache/RESULTS.md`
 - Machine-local: `~/.testcontainers.properties` (Docker npipe host) — not in git; recreate on new machine.
 - Schedule: today is Oct 26, deadline Nov 1 — 5 days left, Days 5–9 still to do.
 
 ## Next
-1. Run the k6 benchmark (see `benchmarks/product-cache/README.md`) → fill `RESULTS.md` → commit.
-2. Day 5 (Oct 27): order-service — Redis cart, checkout (prices from product-service `/batch`), orders, history.
+1. Day 5 (Oct 27): order-service — Redis cart (`HSET ecom:cart:{userId}` per item), checkout
+   (call product-service `/batch` for prices, user-service `/me` ignored — use JWT claim),
+   order history/status, Kafka `order.created` event.
 
 ## Log
+- 2026-10-26 · Claude Code: k6 benchmark run; RESULTS.md filled; all docs + pushed.
 - 2026-10-26 · Claude Code: product-service build + fix `/error` permitAll; 70/70 green; pushed.
 - 2026-10-26 · Cowork: wrote Day 4 product-service + tests + k6 kit + docs; admin seed in user-service.
 - 2026-10-25 · Claude Code: Day 3 build green first run, 46/46.
