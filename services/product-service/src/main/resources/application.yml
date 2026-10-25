@@ -1,0 +1,48 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:product_db}
+    username: ${DB_USER:ecom}
+    password: ${DB_PASSWORD:ecom}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    # db/seed loads 6 categories + 10,000 demo products (needed for the cache benchmark)
+    locations: ${FLYWAY_LOCATIONS:classpath:db/migration,classpath:db/seed}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cache:
+    # redis = cache on (default); none = cache off. Used for the before/after benchmark (Chapter 6).
+    type: ${CACHE_TYPE:redis}
+
+app:
+  jwt:
+    # Must match user-service (same secret + issuer) so tokens issued there are accepted here.
+    secret: ${JWT_SECRET:local-dev-only-secret-key-change-me-0123456789abcdef}
+    issuer: ecom-user-service
+  cache:
+    product-ttl: ${PRODUCT_CACHE_TTL:PT10M}
+    category-ttl: ${CATEGORY_CACHE_TTL:PT1H}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
