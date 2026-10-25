@@ -4,20 +4,15 @@ Every session: READ this first, UPDATE it last. Newest entry on top. Keep it sho
 
 ## Current state (2026-10-25)
 - Done: repo skeleton (Day 1), user-service register/login/me (Day 2).
-- Last local build (2026-10-25 13:10): **compiles; 20/20 unit + controller tests pass**.
-- **Failing: 2 integration tests** (`UserRepositoryIT`, `UserServiceApplicationIT`) —
-  `IllegalStateException: Could not find a valid Docker environment` (Testcontainers can't reach Docker).
-  Not a code bug. Likely causes, in order:
-  1. Docker Desktop not running when `mvn verify` ran.
-  2. Docker Engine 29+ rejects the old API version that Testcontainers 1.21.3 uses →
-     bump `<testcontainers.version>` in root pom.xml to 1.21.4 (or later), re-run.
-  3. If running Maven inside WSL2: enable Docker Desktop → Settings → Resources → WSL integration for that distro.
-- Schedule: behind plan (docs/progress.md assumed Day 12 by today). Re-scope needed — see Next.
+- Last local build (2026-10-25 13:27): **BUILD SUCCESS — 20 unit + 3 IT tests pass (23/23)**.
+- IT fix: Docker Desktop on Windows uses `npipe:////./pipe/dockerDesktopLinuxEngine`; `~/.testcontainers.properties` created with that host. **This file is machine-local and not in git** — recreate on a new machine.
+- Schedule: today is Oct 25, deadline Nov 1 — 7 days left, Days 3–18 still to do. Re-scope is critical.
 
 ## Next
-1. Fix the Docker/Testcontainers issue above; get `mvn -pl services/user-service verify` green; commit.
-2. Re-plan remaining days in docs/progress.md (deadline 2026-11-01).
+1. Re-plan remaining days in docs/progress.md to fit in 7 days (priority: product-service, order-service, payment-service, api-gateway; cut notification-service to Kafka log-only; collapse days).
+2. Start Day 3: user-service profile + addresses + password-reset endpoints.
 
 ## Log
+- 2026-10-25 · Claude Code: fixed IT Docker issue (`~/.testcontainers.properties` + Testcontainers 1.21.3→1.21.4); all 23 tests pass.
 - 2026-10-25 · Cowork: diagnosed IT failures from target/failsafe-reports; created this file + /resume, /handoff commands.
 - 2026-10-14 · Cowork: Day 1 skeleton + Day 2 user-service written and committed.
