@@ -24,6 +24,7 @@ Every session: READ this first, UPDATE it last. Newest entry on top. Keep it sho
    containers on EC2 to save cost), security groups, screenshots → `docs/deployment.md`.
 
 ## Log
+- 2026-10-28 · Claude Code: completed order-service session (docs, commit, push); no Day 6 build this session.
 - 2026-10-28 · Cowork: wrote Day 6 payment, notification, gateway + tests + architecture docs + e2e demo.
 - 2026-10-27 · Claude Code: order-service 43/43 green; pushed.
 - 2026-10-27 · Cowork: wrote Day 5 order-service.
