@@ -10,7 +10,7 @@ Re-planned on 2026-10-25: 7 days left. Original 18-day plan compressed; scope cu
 | 4 | Oct 26 | product-service: categories, products, search + Redis cache + before/after benchmark | [x] 70/70 tests green; benchmark: p95 189→14 ms (13.6×), 473→5002 req/s (10.6×) |
 | 5 | Oct 27 | order-service: Redis cart, checkout, order history/status | [x] 43/43 tests green (41 unit + 2 IT) |
 | 6 | Oct 28 | payment-service (mock) + Kafka saga; notification = log-only consumer ✂; api-gateway | [x] all 6 modules green (user 46, product 70, order 43, payment 17, notification 6, gateway 3) |
-| 7 | Oct 29 | Dockerfiles, AWS deploy (EC2 + RDS + Redis/Kafka containers), screenshots, k6 numbers | [ ] |
+| 7 | Oct 29 | Dockerfiles, AWS deploy (EC2 + RDS + Redis/Kafka containers), screenshots, k6 numbers | [~] Docker + AWS scripts + guide written; run locally, then provision/deploy/screenshots |
 | 8 | Oct 30 | Report ch. 1–5 (generated from docs/, then edited) | [ ] |
 | 9 | Oct 31 | Report ch. 6–10, front matter, formatting, 40-page check | [ ] |
 | — | Nov 1 | Buffer + submit | [ ] |

@@ -5,9 +5,12 @@ Spring Boot microservices (user, product, order, payment, notification) with MyS
 ## Quick start
 ```bash
 cp .env.example .env
-docker compose up -d          # MySQL :3306, Redis :6379, Kafka :9092, Kafka UI :8090
-mvn clean verify
+docker compose up -d                           # infra only: MySQL :3306, Redis :6379, Kafka :9092, Kafka UI :8090
+mvn clean verify                               # 185 tests (ITs need Docker)
+docker compose --profile app up -d --build     # + all 6 services; API on http://localhost:8080
+bash scripts/smoke-test.sh                     # end-to-end check through the gateway
 ```
+AWS deployment: see `docs/deployment.md`. Architecture: `docs/architecture.md`. Demo requests: `docs/e2e-demo.http`.
 
 ## Layout
 - `services/` — one Maven module per microservice

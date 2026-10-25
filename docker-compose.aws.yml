@@ -1,0 +1,17 @@
+# AWS overlay (EC2 host + RDS MySQL):
+#   docker compose -f docker-compose.yml -f docker-compose.aws.yml --profile app up -d --build
+# - MySQL comes from RDS (DB_HOST in .env), so the local mysql container is switched off.
+# - Only the gateway (8080) is reachable from outside; Redis/Kafka/Kafka-UI bind to nothing / localhost.
+services:
+  mysql:
+    profiles: ["never"]
+
+  redis:
+    ports: !reset []
+
+  kafka:
+    ports: !reset []
+
+  kafka-ui:
+    ports: !override
+      - "127.0.0.1:8090:8080"   # reach it through an SSH tunnel: ssh -L 8090:localhost:8090 ec2-user@<ip>

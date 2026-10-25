@@ -1,0 +1,10 @@
+**/target
+.git
+.idea
+.vscode
+.claude
+docs
+report
+benchmarks
+*.md
+.env

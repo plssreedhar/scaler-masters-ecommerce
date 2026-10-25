@@ -58,3 +58,5 @@ Consumers must be idempotent (store processed `eventId`).
 - Infra up: `docker compose up -d` / down: `docker compose down`
 - Build all: `mvn -q clean verify`
 - Run one service: `mvn -pl services/user-service spring-boot:run`
+- Full stack in Docker: `docker compose --profile app up -d --build`, then `bash scripts/smoke-test.sh`
+- AWS: `docs/deployment.md` (`infra/aws/provision.sh`, `deploy.sh`, `teardown.sh`)

@@ -9,3 +9,6 @@ target/
 Thumbs.db
 report/*.docx~
 ~$*
+
+# AWS provisioning state (resource ids)
+infra/aws/.state
