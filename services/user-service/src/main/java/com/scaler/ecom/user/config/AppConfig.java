@@ -20,4 +20,9 @@ public class AppConfig {
     NewTopic userRegisteredTopic(@Value("${app.kafka.topics.user-registered}") String name) {
         return TopicBuilder.name(name).partitions(3).replicas(1).build();
     }
+
+    @Bean
+    NewTopic passwordResetRequestedTopic(@Value("${app.kafka.topics.password-reset-requested}") String name) {
+        return TopicBuilder.name(name).partitions(3).replicas(1).build();
+    }
 }

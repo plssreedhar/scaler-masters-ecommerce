@@ -33,9 +33,12 @@ app:
     secret: ${JWT_SECRET:local-dev-only-secret-key-change-me-0123456789abcdef}
     issuer: ecom-user-service
     access-token-ttl: ${JWT_TTL:PT1H}
+  password-reset:
+    token-ttl: ${PASSWORD_RESET_TTL:PT15M}
   kafka:
     topics:
       user-registered: user.registered
+      password-reset-requested: user.password-reset-requested
 
 management:
   endpoints:

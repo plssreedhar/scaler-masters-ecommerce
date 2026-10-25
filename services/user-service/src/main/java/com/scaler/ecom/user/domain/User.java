@@ -81,6 +81,15 @@ public class User {
         this.updatedAt = LocalDateTime.now(ZoneOffset.UTC);
     }
 
+    public void updateProfile(String fullName, String phone) {
+        this.fullName = fullName;
+        this.phone = phone;
+    }
+
+    public void changePasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
     public boolean isActive() {
         return status == UserStatus.ACTIVE;
     }

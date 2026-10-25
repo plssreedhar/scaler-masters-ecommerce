@@ -33,6 +33,26 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(HttpStatus.NOT_FOUND, "User not found", ex.getMessage());
     }
 
+    @ExceptionHandler(AddressNotFoundException.class)
+    ProblemDetail handleAddressNotFound(AddressNotFoundException ex) {
+        return problem(HttpStatus.NOT_FOUND, "Address not found", ex.getMessage());
+    }
+
+    @ExceptionHandler(CurrentPasswordMismatchException.class)
+    ProblemDetail handlePasswordMismatch(CurrentPasswordMismatchException ex) {
+        return problem(HttpStatus.BAD_REQUEST, "Password change failed", ex.getMessage());
+    }
+
+    @ExceptionHandler(InvalidResetTokenException.class)
+    ProblemDetail handleInvalidResetToken(InvalidResetTokenException ex) {
+        return problem(HttpStatus.BAD_REQUEST, "Password reset failed", ex.getMessage());
+    }
+
+    @ExceptionHandler(org.springframework.orm.ObjectOptimisticLockingFailureException.class)
+    ProblemDetail handleOptimisticLock(org.springframework.orm.ObjectOptimisticLockingFailureException ex) {
+        return problem(HttpStatus.CONFLICT, "Concurrent update", "The resource was modified concurrently; retry");
+    }
+
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                   HttpHeaders headers,
