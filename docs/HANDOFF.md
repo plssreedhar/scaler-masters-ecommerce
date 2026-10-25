@@ -3,24 +3,23 @@
 Every session: READ this first, UPDATE it last. Newest entry on top. Keep it short.
 
 ## Current state (2026-10-26)
-- Done & green: Day 1 skeleton, Days 2–3 user-service (46/46).
-- **Day 4 product-service written, NOT yet built** (static review only):
-  categories, products, paginated browse, FULLTEXT search, batch-by-ids, Redis cache on `GET /products/{id}`,
-  ADMIN-only writes (JWT verified with user-service's secret), soft delete. Root pom now includes the module.
-- user-service gained `V3__seed_admin.sql` → `admin@ecom.local` / `Admin@12345` (dev only). Re-run user-service tests too.
-- Benchmark kit ready: `benchmarks/product-cache/` (k6 script, README steps, RESULTS.md table to fill).
-- Watch-outs if red: native `Page<Long> searchIds` (count query / LIMIT), `INSERT … WITH RECURSIVE` seed on MySQL 8.4,
-  Redis `@ServiceConnection(name = "redis")` on GenericContainer, Jackson2JsonRedisSerializer for records.
-- GitHub remote: origin = plssreedhar/scaler-masters-ecommerce (private).
+- Done & green: Days 1–3 user-service (46/46), Day 4 product-service (70/70 total).
+- Last build (2026-10-26 17:07): **BUILD SUCCESS — 70/70 tests (66 unit + 4 IT); pushed to origin**.
+- Fix applied: `SecurityConfig` in product-service was missing `.requestMatchers("/error").permitAll()` —
+  Spring Boot's internal `/error` dispatch re-entered the Security chain anonymously, overriding the 403
+  with a 401. Adding that rule fixed `writesNeedAdmin` IT assertion.
+- Benchmark kit ready in `benchmarks/product-cache/` — not yet run. Run it and fill RESULTS.md.
+- Machine-local: `~/.testcontainers.properties` (Docker npipe host) — not in git; recreate on new machine.
+- Schedule: today is Oct 26, deadline Nov 1 — 5 days left, Days 5–9 still to do.
 
 ## Next
-1. `mvn -pl services/user-service,services/product-service verify` → fix red → commit + push.
-2. Run the benchmark (README) → fill `benchmarks/product-cache/RESULTS.md` → commit.
-3. Day 5 (Oct 27): order-service — Redis cart, checkout (address from user-service, prices from product-service batch), orders.
+1. Run the k6 benchmark (see `benchmarks/product-cache/README.md`) → fill `RESULTS.md` → commit.
+2. Day 5 (Oct 27): order-service — Redis cart, checkout (prices from product-service `/batch`), orders, history.
 
 ## Log
+- 2026-10-26 · Claude Code: product-service build + fix `/error` permitAll; 70/70 green; pushed.
 - 2026-10-26 · Cowork: wrote Day 4 product-service + tests + k6 kit + docs; admin seed in user-service.
-- 2026-10-25 · Claude Code: Day 3 build green first run, 46/46; set up GitHub remote.
+- 2026-10-25 · Claude Code: Day 3 build green first run, 46/46.
 - 2026-10-25 · Cowork: re-planned to 7 days; wrote Day 3 user-service features + tests + docs.
 - 2026-10-25 · Claude Code: fixed IT Docker issue (`~/.testcontainers.properties` + Testcontainers 1.21.4).
 - 2026-10-14 · Cowork: Day 1 skeleton + Day 2 user-service written and committed.
