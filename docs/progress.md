@@ -6,7 +6,7 @@ Re-planned on 2026-10-25: 7 days left. Original 18-day plan compressed; scope cu
 |---|---|---|---|
 | 1 | Oct 14 | Repo skeleton, CLAUDE.md, docker-compose, docs, report outline | [x] |
 | 2 | Oct 14–25 | user-service: register/login/JWT/me (23/23 tests green) | [x] |
-| 3 | Oct 25 | user-service: profile, change password, addresses, password reset | [x] code + tests written; run `mvn verify` |
+| 3 | Oct 25 | user-service: profile, change password, addresses, password reset | [x] 46/46 tests green (42 unit + 4 IT) |
 | 4 | Oct 26 | product-service: categories, products, search + Redis cache + before/after benchmark | [ ] |
 | 5 | Oct 27 | order-service: Redis cart, checkout, order history/status | [ ] |
 | 6 | Oct 28 | payment-service (mock) + Kafka saga; notification = log-only consumer ✂; api-gateway | [ ] |
