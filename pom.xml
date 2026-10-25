@@ -29,7 +29,7 @@
     <modules>
         <module>services/user-service</module>
         <module>services/product-service</module>
-        <!-- <module>services/order-service</module> -->
+        <module>services/order-service</module>
         <!-- <module>services/payment-service</module> -->
         <!-- <module>services/notification-service</module> -->
         <!-- <module>services/api-gateway</module> -->
