@@ -3,28 +3,28 @@
 Every session: READ this first, UPDATE it last. Newest entry on top. Keep it short.
 
 ## Current state (2026-10-28)
-- Green & pushed: user (46), product (70), order (43). Benchmark done (p95 13.6×).
-- **Day 6 written, NOT yet built** (static review only). All 6 modules now in root pom:
-  - payment-service :8084 — consumes order.created/cancelled; mock provider (decline > 100000, COD ok);
-    one payment per order (unique order_id), redelivery re-publishes result; refunds; transaction log; receipt API.
-  - notification-service :8085 — one listener over 7 topics, templates, LoggingNotificationSender, eventId dedupe.
-  - api-gateway :8080 — Spring Cloud Gateway routes, X-Request-Id, CORS, response timeout.
-- New docs: `docs/architecture.md` (HLD + saga diagrams, topic table), service docs, `docs/e2e-demo.http`
-  (IntelliJ HTTP client walkthrough through the gateway).
-- Watch-outs if red:
-  - api-gateway artifact `spring-cloud-starter-gateway-server-webflux` (Spring Cloud 2025.0 name). If unresolved,
-    try `spring-cloud-starter-gateway`. `RouteMetadataUtils.RESPONSE_TIMEOUT_ATTR` metadata.
-  - notification `@KafkaListener(topics = "#{'${app.notification.topics}'.split(',')}")` SpEL.
-  - payment IT timings (consumer polls up to 30 s).
+- **All 6 services green & pushed.** Full test count: user 46, product 70, order 43, payment 17,
+  notification 6, gateway 3 — 185 total, 0 failures. First run clean on all Day 6 services.
+- payment-service :8084 — idempotent charge per order, mock provider (>100 000 paise → declined,
+  COD ok), refund on PAID-cancel, transaction log, receipt API. Kafka: consumes order.created /
+  order.cancelled; publishes payment.completed / payment.failed.
+- notification-service :8085 — single @KafkaListener over 7 topics, Mustache templates,
+  LoggingNotificationSender, eventId dedupe table.
+- api-gateway :8080 — Spring Cloud Gateway WebFlux, routes all 5 services (8081–8085),
+  X-Request-Id filter, CORS, per-route response timeout.
+- New docs: `docs/architecture.md`, service docs for payment/notification/gateway,
+  `docs/e2e-demo.http` (IntelliJ HTTP walkthrough end-to-end).
 
 ## Next
-1. `mvn verify` (all modules) → fix red → commit + push.
-2. Run all 6 services locally + `docs/e2e-demo.http` end-to-end; screenshot Swagger/Kafka UI/notification log for the report.
-3. Day 7 (Oct 29): Dockerfiles + docker-compose for all services, then AWS (EC2 + RDS MySQL; Redis/Kafka as
-   containers on EC2 to save cost), security groups, screenshots → `docs/deployment.md`.
+1. Run all 6 services locally (`docker compose up -d` then `mvn -pl services/X spring-boot:run` ×5)
+   + walk through `docs/e2e-demo.http`; screenshot Swagger UI, Kafka UI, notification logs.
+2. Day 7 (Oct 29): Dockerfiles for each service + update docker-compose.yml to include all services,
+   then AWS deploy (EC2 + RDS MySQL; Redis/Kafka as Docker containers on same EC2 to save cost).
+   Security groups: 8080 public, 8081–8085 internal only. `docs/deployment.md` with screenshots.
+3. Days 8–9: Report chapters 1–10 from `docs/` content.
 
 ## Log
-- 2026-10-28 · Claude Code: completed order-service session (docs, commit, push); no Day 6 build this session.
+- 2026-10-28 · Claude Code: `mvn clean verify` all 6 modules — 185/185 green, 0 fixes needed; pushed.
 - 2026-10-28 · Cowork: wrote Day 6 payment, notification, gateway + tests + architecture docs + e2e demo.
 - 2026-10-27 · Claude Code: order-service 43/43 green; pushed.
 - 2026-10-27 · Cowork: wrote Day 5 order-service.
