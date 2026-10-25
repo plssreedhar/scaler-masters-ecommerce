@@ -41,6 +41,7 @@ Event payloads are records in each service's `event` package; include `eventId`,
 Consumers must be idempotent (store processed `eventId`).
 
 ## Rules for Claude
+0. **Start every session by reading `docs/HANDOFF.md`; end it by updating it** (`/resume`, `/handoff`). Work also happens in a separate Claude (Cowork) chat that reads/writes the same file.
 1. **Plan before code** for any new service or feature; get approval, then implement.
 2. Build one service at a time; it must compile and its tests must pass before moving on.
 3. Write tests alongside code (unit for services, Testcontainers IT for repositories/Kafka).
