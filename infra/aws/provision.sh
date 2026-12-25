@@ -4,6 +4,7 @@
 # Usage:  AWS_REGION=ap-south-1 KEY_NAME=my-keypair RDS_MASTER_PASSWORD='...' ./infra/aws/provision.sh
 # Requires: aws CLI configured (aws configure), an existing EC2 key pair in the region.
 set -euo pipefail
+export MSYS_NO_PATHCONV=1   # Git Bash on Windows would otherwise rewrite /dev/xvda into a Windows path
 
 REGION="${AWS_REGION:-ap-south-1}"
 KEY_NAME="${KEY_NAME:?set KEY_NAME to an existing EC2 key pair name}"

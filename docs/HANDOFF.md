@@ -2,21 +2,25 @@
 
 Every session: READ this first, UPDATE it last. Newest entry on top. Keep it short.
 
-## Current state (2026-11-24) — deadline extended, submitting in a few days
-- Code: all 6 services green (185 tests). Docker + AWS scripts written (Day 7) but NOT yet run.
-- **Report drafted:** `report/Applied_Software_Project_Report.docx` (+ .pdf), 74 pages, template format
-  (TNR 12/14, margins 1.25/1, 1.5 spacing, chapter headings centred, numbered captions Table/Figure x.yy,
-  TOC + List of Tables/Figures with page numbers). Diagrams in `report/diagrams/`; generator source in
-  `report/report-source.tgz` (node build.js; content/*.js per chapter).
-- Placeholders still in the report: name (only "Sreedhar"), Date of Submission DD/MM/2026, declaration dates,
-  signature, and 6 AWS screenshot boxes in Section 7.6 (Figures 7.03–7.08).
+## Current state (2026-12-25) — report FINAL, ready to submit (deadline 2026-12-31)
+- Code: all 6 services green (185 tests). **Deployed to AWS 2026-12-25** (EC2 t3.large + RDS MySQL 8.4, ap-south-1):
+  deploy.sh + smoke test passed on the host and from the laptop over the internet. Evidence: `docs/aws-evidence.md`,
+  screenshots in `report/screenshots/`. **Torn down** and verified: no EC2/RDS/EBS/EIP/SG/snapshot left.
+  AWS Budget `ecom-demo-6usd` ($6/month, email alerts) still exists — harmless, delete any time.
+- **Report final:** `report/Applied_Software_Project_Report.docx` + `.pdf`, 75 pages. Section 7.6 has real evidence;
+  name "Sreedhar Punnamaraju", submission date 25/12/2026, signature on Declaration. Supervisor signature line
+  (Certification page) intentionally blank.
+- Report build now runs on Windows: extract `report/report-source.tgz`, `npm i docx@9`, `pip install pypdf pillow`,
+  put `sig.png` (not in repo) next to build.js, `bash make-win.sh` (LibreOffice; Word automation hangs on PDF export).
 
 ## Next
-1. Local: `docker compose down` → `docker compose --profile app up -d --build` → `bash scripts/smoke-test.sh`.
-2. AWS: provision.sh → deploy.sh → smoke test from laptop → 6 screenshots (docs/deployment.md checklist) → teardown.sh.
-3. Paste screenshots into Section 7.6; fill name/dates; re-check TOC page numbers after edits; export PDF; submit.
+1. User: read the final PDF once, then submit on the portal.
+2. Optional: revoke the GitHub fine-grained token used on EC2; delete the AWS budget; local Docker run needs host
+   port 3306 freed (local MySQL) — not required for submission.
 
 ## Log
+- 2026-12-25 · Claude Code: AWS deploy + screenshots + teardown; report Section 7.6, name/dates/signature; 75-page final build.
+- 2026-12-24 · Claude Code: started local full-stack run; images built, blocked on port 3306 conflict; AWS CLI/jq missing. Paused by user.
 - 2026-11-24 · Cowork: wrote full report (74 pp) from docs/ + benchmark; diagrams rendered; saved under report/.
 - 2026-10-29 · Cowork: wrote Day 7 Docker + AWS scripts + smoke test + deployment guide.
 - 2026-10-28 · Claude Code: all 6 modules 185/185 green; pushed.

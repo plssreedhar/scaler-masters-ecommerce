@@ -11,4 +11,4 @@ report/*.docx~
 ~$*
 
 # AWS provisioning state (resource ids)
-infra/aws/.state
+infra/aws/.state*
