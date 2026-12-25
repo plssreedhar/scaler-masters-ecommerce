@@ -6,7 +6,7 @@ Spring Boot microservices (user, product, order, payment, notification) with MyS
 ```bash
 cp .env.example .env
 docker compose up -d                           # infra only: MySQL :3306, Redis :6379, Kafka :9092, Kafka UI :8090
-mvn clean verify                               # 185 tests (ITs need Docker)
+mvn clean verify                               # 143 tests (ITs need Docker)
 docker compose --profile app up -d --build     # + all 6 services; API on http://localhost:8080
 bash scripts/smoke-test.sh                     # end-to-end check through the gateway
 ```
